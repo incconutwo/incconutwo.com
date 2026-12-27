@@ -13,6 +13,11 @@ body {
   padding: 0;
 }
 
+/* clip instead of hidden: hidden turns these into scroll containers and disables position: sticky */
+body {
+  overflow-x: clip;
+}
+
 /* Main Content Container */
 .main-content {
   position: relative;
@@ -21,7 +26,7 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Content wrapper with max-width */

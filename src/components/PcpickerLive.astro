@@ -1,0 +1,94 @@
+---
+/**
+ * pcpicker.ma, live.
+ *
+ * The frame holds the real running site. pcpicker.ma's own headers allow this for incconutwo.com
+ * only (see portfolio-embed.ts in that repo). "Open" grows the running page to full screen, then
+ * navigates to the same path and scroll position, so the frame turns into the site itself.
+ *
+ * If the frame cannot load, a screenshot takes its place and everything else still works.
+ */
+const origin = import.meta.env.DEV
+  ? `http://${Astro.url.hostname}:3000`
+  : 'https://pcpicker.ma';
+const shots = '/assets/images/projects/pcpicker';
+---
+
+<article class="pcp" id="pcpicker-ma" data-origin={origin}>
+  <div class="pcp-intro">
+    <div>
+      <h3 class="pcp-name">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 44V18H62L82 36V54L62 72H24M24 72V88" stroke="#e6e9ef" />
+            <path d="M6 58H36" stroke="#4fb3d1" stroke-width="7" />
+          </g>
+          <rect x="42" y="34" width="18" height="18" rx="3" fill="#4fb3d1" />
+          <circle cx="6" cy="58" r="4.5" fill="#4fb3d1" />
+        </svg>
+        <span>pcpicker<b>.ma</b></span>
+      </h3>
+      <p class="pcp-lead">
+        Pricing one PC in Morocco used to mean opening a dozen tabs. I built the site that
+        compares every store in one place, checks that the parts fit together, and stays up to date.
+      </p>
+      <a class="pcp-open pcp-enter" href={`${origin}/`}>Open pcpicker.ma</a>
+    </div>
+    <dl class="pcp-stats">
+      <div><dt>Moroccan stores compared</dt><dd>43</dd></div>
+      <div><dt>visitors in November 2026</dt><dd>20,000+</dd></div>
+      <div><dt>PC builds put together</dt><dd>32,000+</dd></div>
+      <div><dt>visits sent to stores</dt><dd>26,000+</dd></div>
+    </dl>
+  </div>
+
+  <div class="pcp-frame">
+    <div class="pcp-bar">
+      <span class="pcp-url"><b>pcpicker.ma</b><span data-path></span></span>
+      <span class="pcp-status" data-status aria-live="polite"></span>
+    </div>
+    <div class="pcp-stage">
+      <div class="pcp-portal" popover="manual">
+        <picture>
+          <source media="(max-width: 767px)" srcset={`${shots}/live-mobile.webp`} width="780" height="1688" />
+          <img src={`${shots}/live-desktop.webp`} width="2880" height="1800" alt="pcpicker.ma homepage" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <button type="button" class="pcp-try"><span data-try>Open pcpicker.ma</span></button>
+    </div>
+  </div>
+  <p class="pcp-note" hidden>
+    This is the real site running inside this page, not a recording. Open it and it becomes the page you're on.
+  </p>
+</article>
+
+<!-- Back from pcpicker.ma with a full reload: cover the screen before first paint, so the page
+     never flashes. pcpicker-live.js then shrinks it back into the frame. -->
+<script is:inline>
+  (function () {
+    try {
+      var saved = sessionStorage.getItem('pcp-return');
+      if (!saved) return;
+      sessionStorage.removeItem('pcp-return');
+      var nav = performance.getEntriesByType('navigation')[0];
+      var portal = document.querySelector('.pcp-portal');
+      if (!nav || nav.type !== 'back_forward' || !portal.showPopover) return;
+      saved = JSON.parse(saved);
+      window.__pcpReturn = saved;
+      var root = document.documentElement;
+      root.classList.add('pcp-returning');
+      // The fallback picture shows the top of the homepage; hide it if they left from elsewhere
+      if (saved.y || !/^\/(\?|$)/.test(saved.path)) root.classList.add('pcp-elsewhere');
+      portal.classList.add('is-open');
+      portal.showPopover();
+      // Never leave the screen covered if the main script fails
+      setTimeout(function () {
+        if (window.__pcpReturn) { portal.hidePopover(); portal.classList.remove('is-open'); root.classList.remove('pcp-returning'); }
+      }, 8000);
+    } catch (e) {}
+  })();
+</script>
+
+<script is:inline type="speculationrules">
+  {"prefetch":[{"where":{"selector_matches":".pcp-enter"},"eagerness":"moderate"}]}
+</script>

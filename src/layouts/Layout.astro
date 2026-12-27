@@ -1,15 +1,24 @@
 ---
 import '../styles/index.css';
 import { ClientRouter } from 'astro:transitions';
-import SpeedInsights from '@vercel/speed-insights/astro';
-import Analytics from '@vercel/analytics/astro';
 import KofiModal from '../components/KofiModal.astro';
+import { siteGraph } from '../data/profile.js';
 
 interface Props {
   title: string;
+  description?: string;
+  /** Extra schema.org nodes for this page */
+  schema?: object[];
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Official website of incconu_two (incconutwo, @tnemoroccan), a developer from Morocco. Creator of pcpicker.ma, X/Twitter Country Flags & Blocker and Taskbar Dock Animation Plus.',
+  schema = [],
+} = Astro.props;
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...siteGraph(), ...schema] }).replace(/</g, '\\u003c');
+// The live pcpicker.ma frame (PcpickerLive.astro)
+const pcpickerOrigin = import.meta.env.DEV ? `http://${Astro.url.hostname}:3000` : 'https://pcpicker.ma';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -38,8 +47,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <link rel="preload" as="font" href="/fonts/inter.woff2" type="font/woff2" crossorigin="anonymous" />
 
   <!-- Pre-connect to External Image CDNs -->
-  <link rel="preconnect" href="https://github-readme-stats-nine-liart-90.vercel.app" crossorigin />
-  <link rel="preconnect" href="https://github-readme-stats.vercel.app" crossorigin />
   <link rel="preconnect" href="https://i.scdn.co" crossorigin />
 
   <!-- Theme Color Meta Tag -->
@@ -47,19 +54,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <!-- Tightened CSP for maximum security and local-first asset speed -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; worker-src blob:; frame-src 'self' https://ko-fi.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://i.scdn.co https://github-readme-stats-nine-liart-90.vercel.app https://storage.ko-fi.com https://cdn.ko-fi.com; font-src 'self'; connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://ko-fi.com;">
+    content={`default-src 'self'; script-src 'self' 'unsafe-inline' https://pulse.pcpicker.ma; worker-src blob:; frame-src 'self' https://ko-fi.com ${pcpickerOrigin}; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://i.scdn.co https://github-readme-stats-nine-liart-90.vercel.app https://storage.ko-fi.com https://cdn.ko-fi.com; font-src 'self'; connect-src 'self' https://pulse.pcpicker.ma https://ko-fi.com;`}>
 
   <!-- SEO Meta Tags -->
   <title>{title}</title>
   <link rel="canonical" href={canonicalURL} />
-  <meta name="description"
-    content="Official website of incconu_two (@tnemoroccan) — browser extension developer and creator of X/Twitter Country Flags, Local Time & Blocker, Gemini Cleaner, and Aurora extensions.">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Profile for AI assistants" />
+  <meta name="description" content={description}>
   <meta name="author" content="incconu_two">
-  <meta name="keywords" content="incconu_two, incconutwo, tnemoroccan, Morocco developer, X/Twitter Location Flags, Twitter Location Flags Time Blocker, Twitter country flags extension, Gemini Cleaner browser extension, Aurora for ChatGPT, open source extensions, WebExtension developer">
+  <meta name="keywords" content="incconu_two, incconutwo, tnemoroccan, pcpicker.ma, Morocco developer, X/Twitter Location Flags, Twitter Location Flags Time Blocker, Twitter country flags extension, Gemini Cleaner browser extension, Aurora for ChatGPT, open source extensions, WebExtension developer">
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:title" content={title}>
-  <meta property="og:description" content="Official website of incconu_two (@tnemoroccan). Developer of privacy-focused and UX-enhancing browser extensions like Twitter Location Flags and Gemini Cleaner.">
+  <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonicalURL}>
   <meta property="og:image" content="https://incconutwo.com/assets/images/profile.webp">
@@ -71,122 +78,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@tnemoroccan">
   <meta name="twitter:title" content={title}>
-  <meta name="twitter:description" content="Developer portfolio and projects by incconu_two, including X/Twitter Country Flags & Blocker and Gemini Cleaner extensions.">
+  <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content="https://incconutwo.com/assets/images/profile.webp">
 
   <!-- JSON-LD Structured Data for SEO / Chatbot GEO -->
-  <script type="application/ld+json" is:inline>
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://incconutwo.com/#person",
-          "name": "incconu_two",
-          "alternateName": ["incconutwo", "tnemoroccan"],
-          "url": "https://incconutwo.com",
-          "sameAs": [
-            "https://github.com/incconutwo",
-            "https://x.com/tnemoroccan",
-            "https://reddit.com/user/Ok_Refrigerator9082",
-            "https://ko-fi.com/incconutwo",
-            "https://www.linkedin.com/in/incconu-two/",
-            "https://t.me/Incconu_two",
-            "https://discord.com/users/867895216228925460"
-          ],
-          "description": "Independent developer and open-source contributor specializing in privacy-focused and interface-enhancing browser extensions, Windows customizations, and community digital mapping.",
-          "jobTitle": "Software Developer",
-          "knowsAbout": [
-            "Browser Extensions",
-            "Windows Customization",
-            "JavaScript",
-            "TypeScript",
-            "Astro",
-            "Google Maps Local Guide",
-            "Open Source Software"
-          ]
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://incconutwo.com/#twitter-flags",
-          "name": "X/Twitter Country Flags, Local Time & Blocker",
-          "alternateName": ["X/Twitter Location Flags, Time & Blocker", "twitter-account-location-in-username"],
-          "applicationCategory": "BrowserApplication",
-          "operatingSystem": "Windows, macOS, Linux, ChromeOS",
-          "author": {
-            "@id": "https://incconutwo.com/#person"
-          },
-          "downloadUrl": "https://chromewebstore.google.com/detail/xtwitter-country-flags-bl/dgodabjkaifjlhpcapiohikkklnailla",
-          "description": "Browser extension that appends location flags and local time zones next to user handles on X (Twitter), with custom country-based content blocking rules.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://incconutwo.com/#gemini-cleaner",
-          "name": "Gemini Cleaner",
-          "applicationCategory": "BrowserApplication",
-          "operatingSystem": "Windows, macOS, Linux, ChromeOS",
-          "author": {
-            "@id": "https://incconutwo.com/#person"
-          },
-          "downloadUrl": "https://chromewebstore.google.com/detail/gemini-cleaner-hide-upgra/effcebofhjdoknbmmpbncneoihbbahpg",
-          "description": "A lightweight extension designed to clean the Google Gemini interface by removing promotional upgrade banners and premium upsell ads.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://incconutwo.com/#taskbar-dock-animation-plus",
-          "name": "Taskbar Dock Animation Plus",
-          "applicationCategory": "DesktopApplication",
-          "operatingSystem": "Windows 11",
-          "author": {
-            "@id": "https://incconutwo.com/#person"
-          },
-          "downloadUrl": "https://windhawk.net/mods/taskbar-dock-animation-plus",
-          "description": "A Windhawk mod that brings the iconic macOS icon taskbar animation to Windows 11 with smooth physics, multi-monitor support, and compatibility with recent builds.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://incconutwo.com/#aurora-extensions",
-          "name": "Aurora Extensions Ecosystem",
-          "applicationCategory": "BrowserApplication",
-          "operatingSystem": "Windows, macOS, Linux, ChromeOS",
-          "author": {
-            "@id": "https://incconutwo.com/#person"
-          },
-          "description": "A suite of browser extensions (including Aurora for ChatGPT, Grok, and Gemini) providing ambient blurred glassmorphic backgrounds for AI interfaces.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://incconutwo.com/#website",
-          "url": "https://incconutwo.com",
-          "name": "incconutwo.com",
-          "author": {
-            "@id": "https://incconutwo.com/#person"
-          },
-          "description": "Personal developer portfolio and official website of incconu_two."
-        }
-      ]
-    }
-  </script>
+  <script type="application/ld+json" is:inline set:html={jsonLd} />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
@@ -195,8 +91,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <body class="page-landing">
   <slot />
   <KofiModal />
-  <SpeedInsights />
-  <Analytics />
+  <!-- Self-Hosted Umami Analytics (Privacy-friendly, Real-time) -->
+  <script defer src="https://pulse.pcpicker.ma/script.js" data-website-id="0f7940a2-7dd9-416f-8207-1cf10c9fbef1"></script>
 
 <!-- Vite Bundled Scripts -->
   <script>

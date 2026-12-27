@@ -1,5 +1,30 @@
 [
   {
+    "id": "pcpicker-ma",
+    "featured": true,
+    "title": "pcpicker.ma",
+    "shortDescription": "Biggest project yet, pcpicker.ma a website regrouping 43+ Moroccan hardware stores in 1 and always up to date website, 70,000+ tracked products and over 20,000+ unique ones without having to open 15 tabs for one product.",
+    "longDescription": "Biggest project yet, pcpicker.ma a website regrouping 43+ moroccan hardware stores in 1 and always up to date website, 70000+ tracked products and over 20000+ unique ones all in 1 single website without having to open 15 tabs for one and only product, the website is inspired from pcpartpicker but fully tailored for the moroccan market with some unique features like a more focus on the pre-built category rather than only custom ones featuring a full fledge 9 point compatibility engine, and a custom made interface for prebuilds, the website aims at improving the quality and transparency of technology in morocco and will hopefully be part of a larger group of projects fully tailored for morocco.",
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://pcpicker.ma",
+        "kind": "external"
+      }
+    ],
+    "stats": {
+      "usersText": "43+ Stores · 70,000+ Products"
+    },
+    "image": "assets/images/projects/pcpicker/screenshot1.webp",
+    "screenshots": [
+      "assets/images/projects/pcpicker/screenshot1.webp",
+      "assets/images/projects/pcpicker/screenshot2.webp",
+      "assets/images/projects/pcpicker/screenshot3.webp",
+      "assets/images/projects/pcpicker/screenshot4.webp"
+    ],
+    "group": "websites"
+  },
+  {
     "id": "jihawi-2026",
     "featured": false,
     "title": "ina-9a3a.app",
@@ -58,8 +83,11 @@
       }
     ],
     "stats": null,
-    "image": null,
-    "screenshots": [],
+    "image": "assets/images/projects/prep-challenge/screenshot1.webp",
+    "screenshots": [
+      "assets/images/projects/prep-challenge/screenshot1.webp",
+      "assets/images/projects/prep-challenge/screenshot2.webp"
+    ],
     "group": "Jihawi Apps"
   },
   {
@@ -81,8 +109,8 @@
       }
     ],
     "stats": {
-      "weeklyUsers": 1400,
-      "dailyUsers": 1083
+      "weeklyUsers": 8810,
+      "dailyUsers": 2667
     },
     "image": "assets/images/projects/twitter-flags/screenshot1.webp",
     "screenshots": [
@@ -209,8 +237,12 @@
       }
     ],
     "stats": null,
-    "image": "assets/images/projects/aurora/chatgpt.webp",
-    "screenshots": [],
+    "image": "assets/images/projects/aurora/screenshot1.webp",
+    "screenshots": [
+      "assets/images/projects/aurora/screenshot1.webp",
+      "assets/images/projects/aurora/screenshot2.webp",
+      "assets/images/projects/aurora/screenshot3.webp"
+    ],
     "group": "Aurora Ecosystem"
   },
   {
@@ -268,15 +300,46 @@
       }
     ],
     "stats": {
-      "users": 2734,
+      "users": 55473,
       "rating": 9,
-      "ratingUsers": 40
+      "ratingUsers": 539
     },
     "image": "assets/images/projects/taskbar-dock-animation-plus/preview.webp",
     "screenshots": [
       "assets/images/projects/taskbar-dock-animation-plus/preview.webp"
     ],
     "group": "windhawk/windows mod"
+  },
+  {
+    "id": "essentials-duo",
+    "featured": false,
+    "hideStars": true,
+    "title": "Essentials (Duo Camera Ring)",
+    "shortDescription": "Merged 4 core features into Essentials for Android, adding an apex battery percentage cutout to the Duo camera ring, multi-OEM adaptive charging speed detection, and a 360° orbital charging tracer.",
+    "longDescription": "One of my favorite open source contributions yet, contributing directly to Essentials (an open source Android app). I built and merged 4 core features for the Duo camera ring overlay, with the main one being the battery percentage display at the top apex of the ring that smoothly splits open with a 300ms animation right above the punch-hole camera. I also added multi-OEM adaptive charging speed detection (glowing green for normal, electric cyan for fast charging on Samsung and stock Android), a 360° orbital charging tracer that orbits the camera, and subtle contrast backing for readability across all wallpapers.",
+    "links": [
+      {
+        "label": "Merged PRs",
+        "url": "https://github.com/sameerasw/essentials/pulls?q=is%3Apr+state%3Aclosed+author%3Aincconutwo",
+        "kind": "github"
+      },
+      {
+        "label": "Essentials App",
+        "url": "https://github.com/sameerasw/essentials",
+        "kind": "external"
+      }
+    ],
+    "stats": {
+      "usersText": "4 Merged PRs · Open Source"
+    },
+    "image": "assets/images/projects/essentials/screenshot1.webp",
+    "screenshots": [
+      "assets/images/projects/essentials/screenshot1.webp",
+      "assets/images/projects/essentials/screenshot2.webp",
+      "assets/images/projects/essentials/screenshot3.webp",
+      "assets/images/projects/essentials/screenshot4.webp"
+    ],
+    "group": "1 time commit"
   },
   {
     "id": "transit-timetables-peak",

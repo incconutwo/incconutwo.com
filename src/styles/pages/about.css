@@ -215,3 +215,18 @@
   white-space: normal;
   display: block;
 }
+/* Link to /about */
+.about-more {
+  margin-top: var(--space-10);
+}
+
+.about-more a {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-hover);
+  text-underline-offset: 4px;
+}
+
+.about-more a:hover {
+  color: var(--color-text-primary);
+}

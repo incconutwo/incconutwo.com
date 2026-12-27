@@ -1,0 +1,245 @@
+---
+export const prerender = true;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="darkreader-lock" />
+  <title>Resume — incconu_two</title>
+  <meta name="description" content="Developer resume for incconu_two (tnemoroccan) — browser extension developer, open-source contributor, and web developer based in Morocco.">
+  <link rel="canonical" href="https://incconutwo.com/resume">
+  <meta name="author" content="incconu_two">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="preload" as="font" href="/fonts/inter.woff2" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" as="font" href="/fonts/syne.woff2" type="font/woff2" crossorigin="anonymous">
+  <style>
+    @font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: 'Syne'; src: url('/fonts/syne.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #1f8a5f; --accent-light: #2aa473;
+      --bg: #0d1117; --bg-card: #161b22;
+      --border: rgba(255,255,255,0.08);
+      --text-primary: #e6edf3; --text-secondary: #8b949e; --text-muted: #6e7681;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-display: 'Syne', 'Inter', system-ui, sans-serif;
+    }
+    html, body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .download-bar { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; gap: 16px; }
+    .download-bar-label { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase; }
+    .download-bar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-download { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; background: var(--accent); color: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; transition: background 200ms, transform 150ms; text-decoration: none; }
+    .btn-download:hover { background: var(--accent-light); transform: translateY(-1px); }
+    .btn-download svg { width: 15px; height: 15px; fill: currentColor; }
+    .btn-back { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; background: transparent; color: var(--text-secondary); font-family: var(--font-body); font-size: 13px; font-weight: 500; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; text-decoration: none; transition: color 200ms, border-color 200ms; }
+    .btn-back:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.2); }
+    .btn-back svg { width: 14px; height: 14px; fill: currentColor; }
+    .resume-wrapper { max-width: 860px; margin: 0 auto; padding: 40px 32px 80px; }
+    .resume-header { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    .resume-avatar { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; }
+    .resume-name { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; line-height: 1.1; }
+    .resume-name span { color: var(--accent-light); }
+    .resume-title-line { font-size: 14px; color: var(--text-secondary); margin-top: 5px; }
+    .resume-contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .contact-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 100px; font-size: 11.5px; color: var(--text-secondary); text-decoration: none; transition: color 200ms, border-color 200ms; }
+    .contact-chip:hover { color: var(--accent-light); border-color: var(--accent); }
+    .contact-chip svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+    .resume-section { margin-bottom: 32px; break-inside: avoid; }
+    .section-title { font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .summary-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.75; max-width: 700px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .skill-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-tag { font-size: 11.5px; color: var(--text-secondary); background: rgba(31,138,95,0.1); border: 1px solid rgba(31,138,95,0.2); border-radius: 4px; padding: 2px 7px; }
+    .projects-list { display: flex; flex-direction: column; gap: 14px; }
+    .project-entry { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; break-inside: avoid; }
+    .project-entry-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .project-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: var(--text-primary); }
+    .project-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+    .project-badge { font-size: 10.5px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .badge-chrome { background: rgba(66,133,244,0.15); color: #79aef2; border: 1px solid rgba(66,133,244,0.2); }
+    .badge-windows { background: rgba(0,120,212,0.15); color: #70b8f4; border: 1px solid rgba(0,120,212,0.2); }
+    .badge-web { background: rgba(31,138,95,0.15); color: #4ecf96; border: 1px solid rgba(31,138,95,0.2); }
+    .badge-community { background: rgba(255,107,107,0.1); color: #f2857a; border: 1px solid rgba(255,107,107,0.2); }
+    .project-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 7px; line-height: 1.65; }
+    .project-links { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .project-link { font-size: 11.5px; color: var(--accent-light); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .project-link:hover { text-decoration: underline; }
+    .project-link svg { width: 11px; height: 11px; fill: currentColor; }
+    .project-stat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .project-stat svg { width: 11px; height: 11px; fill: currentColor; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stat-card { flex: 1; min-width: 140px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .stat-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--accent-light); line-height: 1.1; }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .lang-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang-item { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; }
+    .lang-flag { font-size: 22px; }
+    .lang-name { font-size: 11.5px; color: var(--text-secondary); font-weight: 500; }
+    .lang-level { font-size: 10px; color: var(--text-muted); }
+    .resume-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media print {
+      @page { size: A4 portrait; margin: 1.4cm 1.6cm; }
+      :root { --accent: #0d6b47; --accent-light: #0d6b47; --bg: #ffffff; --bg-card: #f6f8fa; --border: #d0d7de; --text-primary: #1c2128; --text-secondary: #3d444d; --text-muted: #636c76; }
+      html, body { background: #fff !important; color: #1c2128 !important; font-size: 12px; }
+      .download-bar { display: none !important; }
+      .resume-wrapper { max-width: 100%; padding: 0; }
+      .resume-section, .project-entry, .stat-card, .skill-group { break-inside: avoid; }
+      .project-link { color: #0d6b47 !important; }
+      .skill-tag { background: #f1f8f5 !important; border-color: #9dcfb8 !important; color: #0d6b47 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="download-bar">
+    <span class="download-bar-label">incconu_two — Resume</span>
+    <div class="download-bar-actions">
+      <a href="/" class="btn-back">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Back to Site
+      </a>
+      <button class="btn-download" onclick="window.print()">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="resume-wrapper" id="resume-content">
+    <header class="resume-header">
+      <img class="resume-avatar" src="/assets/images/profile.webp" alt="incconu_two" loading="eager" width="82" height="82" />
+      <div>
+        <h1 class="resume-name">incconu_<span>two</span></h1>
+        <p class="resume-title-line">Independent Developer &amp; Open-Source Contributor &middot; Morocco</p>
+        <div class="resume-contacts">
+          <a href="https://incconutwo.com" class="contact-chip" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm7.931 9h-2.764a14.67 14.67 0 0 0-1.792-6.243A8.013 8.013 0 0 1 19.931 11zM12.53 4.027c1.035 1.364 2.427 3.78 2.627 6.973H9.03c.139-2.596.994-5.028 2.451-6.974.172-.01.344-.026.519-.026.179 0 .354.016.53.027zm-3.842.7C7.704 6.618 7.136 8.762 7.03 11H4.069a8.013 8.013 0 0 1 4.619-6.273zM4.069 13h2.974c.136 2.379.665 4.478 1.556 6.24A8.018 8.018 0 0 1 4.069 13zm7.381 6.973C10.049 18.275 9.222 15.896 9.041 13h6.113c-.208 2.773-1.117 5.196-2.603 6.972-.182.012-.364.028-.551.028-.186 0-.367-.016-.55-.027zm4.011-.772c.955-1.794 1.538-3.901 1.691-6.201h2.995a8.021 8.021 0 0 1-4.686 6.201z"/></svg>
+            incconutwo.com
+          </a>
+          <a href="https://github.com/incconutwo" class="contact-chip" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            github/incconutwo
+          </a>
+          <a href="https://x.com/tnemoroccan" class="contact-chip" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @tnemoroccan
+          </a>
+          <a href="https://www.linkedin.com/in/incconu-two/" class="contact-chip" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="resume-section">
+      <h2 class="section-title">About</h2>
+      <p class="summary-text">16-year-old independent developer based in Morocco (1st Bac), building browser extensions, Windows customizations mods, web apps, and automation tools. Online since late 2024 with a track record of shipping production-grade, privacy-first software used by thousands of daily active users. I am the typical "tech guy" at school, and I love solving real problems with clean, lightweight code.</p>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Impact</h2>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-value">8,800+</div><div class="stat-label">Weekly Active Chrome Extension Users</div></div>
+        <div class="stat-card"><div class="stat-value">55,000+</div><div class="stat-label">Windhawk Mod Users</div></div>
+        <div class="stat-card"><div class="stat-value">55,000+</div><div class="stat-label">Community Mirror Downloads</div></div>
+        <div class="stat-card"><div class="stat-value">1.6M+</div><div class="stat-label">Google Maps Photo Views</div></div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group"><div class="skill-group-label">Languages</div><div class="skill-tags"><span class="skill-tag">JavaScript (ES6+)</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">HTML/CSS</span></div></div>
+        <div class="skill-group"><div class="skill-group-label">Frameworks</div><div class="skill-tags"><span class="skill-tag">Astro</span><span class="skill-tag">Node.js</span><span class="skill-tag">Three.js</span><span class="skill-tag">WebGL</span></div></div>
+        <div class="skill-group"><div class="skill-group-label">APIs &amp; Extensions</div><div class="skill-tags"><span class="skill-tag">WebExtensions API</span><span class="skill-tag">Chrome APIs</span><span class="skill-tag">REST</span><span class="skill-tag">Redis</span></div></div>
+        <div class="skill-group"><div class="skill-group-label">Platforms</div><div class="skill-tags"><span class="skill-tag">Vercel</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Git</span><span class="skill-tag">Windhawk SDK</span></div></div>
+        <div class="skill-group"><div class="skill-group-label">Specialties</div><div class="skill-tags"><span class="skill-tag">Browser Extensions</span><span class="skill-tag">Windows C++ Mods</span><span class="skill-tag">Privacy-First Design</span><span class="skill-tag">Python Automation</span></div></div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-list">
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">pcpicker.ma</span><div class="project-meta"><span class="project-badge badge-web">Web App</span></div></div>
+          <p class="project-desc">Moroccan PC hardware aggregator tracking 70,000+ products across 43+ stores with a 9-point compatibility engine, dedicated pre-build interface, and real-time market transparency.</p>
+          <div class="project-stat"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 43+ Stores · 70,000+ Products</div>
+          <div class="project-links"><a href="https://pcpicker.ma" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> pcpicker.ma</a></div>
+        </div>
+
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">X/Twitter Country Flags &amp; Blocker</span><div class="project-meta"><span class="project-badge badge-chrome">Chrome Extension</span></div></div>
+          <p class="project-desc">Browser extension that appends country flag emojis and local time next to every X/Twitter username. Includes a powerful location-based content blocker. Privacy-first, zero data collection.</p>
+          <div class="project-stat"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 8,800+ weekly active users</div>
+          <div class="project-links">
+            <a href="https://chromewebstore.google.com/detail/xtwitter-country-flags-bl/dgodabjkaifjlhpcapiohikkklnailla" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> Chrome Web Store</a>
+            <a href="https://github.com/incconutwo/twitter-account-location-in-username" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </div>
+
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">Taskbar Dock Animation Plus</span><div class="project-meta"><span class="project-badge badge-windows">Windows Mod</span></div></div>
+          <p class="project-desc">A Windhawk mod written in C++ that brings macOS-style icon magnification physics to the Windows 11 taskbar. Features smooth spring animation, multi-monitor support, and compatibility with latest Windows builds.</p>
+          <div class="project-stat"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 55,000+ active users</div>
+          <div class="project-links"><a href="https://windhawk.net/mods/taskbar-dock-animation-plus" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> Windhawk</a></div>
+        </div>
+
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">Aurora — Glassmorphic AI Backgrounds</span><div class="project-meta"><span class="project-badge badge-chrome">Chrome Extension</span></div></div>
+          <p class="project-desc">A suite of browser extensions providing dynamic, blurred glassmorphic ambient backgrounds for ChatGPT, Grok, and Google Gemini. Features custom wallpaper support and live presets.</p>
+          <div class="project-links"><a href="https://chromewebstore.google.com/detail/aurora-chatgpt-blurred-gl/gbmlailhpaofpghhgmicmhpjhiihpifk" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> Chrome Web Store</a></div>
+        </div>
+
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">Gemini Cleaner</span><div class="project-meta"><span class="project-badge badge-chrome">Chrome Extension</span></div></div>
+          <p class="project-desc">Lightweight browser extension that removes promotional upgrade banners and premium upsell prompts from the Google Gemini interface for a cleaner, distraction-free experience.</p>
+          <div class="project-links"><a href="https://chromewebstore.google.com/detail/gemini-cleaner-hide-upgra/effcebofhjdoknbmmpbncneoihbbahpg" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> Chrome Web Store</a></div>
+        </div>
+
+        <div class="project-entry">
+          <div class="project-entry-top"><span class="project-title">incconutwo.com — Personal Website</span><div class="project-meta"><span class="project-badge badge-web">Web App</span></div></div>
+          <p class="project-desc">Full-stack personal portfolio built with Astro, WebGL, Three.js liquid gradient background, Upstash Redis for real-time stats caching, Vercel Edge Functions, and a custom cron-based Chrome Web Store analytics collector.</p>
+          <div class="project-links">
+            <a href="https://incconutwo.com" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg> incconutwo.com</a>
+            <a href="https://github.com/incconutwo/incconutwo.com" class="project-link" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Community Contributions</h2>
+      <div class="project-entry">
+        <div class="project-entry-top"><span class="project-title">Google Maps — Local Guide Level 6</span><div class="project-meta"><span class="project-badge badge-community">Community</span></div></div>
+        <p class="project-desc">Contributing verified map edits, photos, and business data to Google Maps since October 2021. 1.6M+ total photo views, 190+ verified data edits, and 18 confirmed road segment contributions.</p>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Languages</h2>
+      <div class="lang-row">
+        <div class="lang-item"><span class="lang-flag">🇺🇸</span><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span class="lang-flag">🇫🇷</span><span class="lang-name">French</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span class="lang-flag">🇸🇦</span><span class="lang-name">Arabic</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span class="lang-flag">🇲🇦</span><span class="lang-name">Darija</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span class="lang-flag">🇨🇳</span><span class="lang-name">Mandarin</span><span class="lang-level">Learning</span></div>
+      </div>
+    </section>
+
+    <footer class="resume-footer">
+      <span>incconu_two &middot; incconutwo.com</span>
+      <span id="resume-date"></span>
+    </footer>
+  </div>
+
+  <script is:inline>
+    const el = document.getElementById('resume-date');
+    if (el) { el.textContent = 'Generated ' + new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); }
+  </script>
+</body>
+</html>

@@ -28,8 +28,8 @@ export async function GET({ request }) {
       success: true,
       isFallback: true,
       globalTotals: {
-        totalCrossPlatformWeeklyUsers: 1400,
-        formattedWeeklyUsersText: '1,400+ active users'
+        totalCrossPlatformWeeklyUsers: 8800,
+        formattedWeeklyUsersText: '8,800+ active users'
       }
     };
 

@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, PERSON_ID, profile, works, faq } from '../data/profile.js';
+
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE}/about`,
+    url: `${SITE}/about`,
+    name: 'Who is incconu_two?',
+    mainEntity: { '@id': PERSON_ID },
+    isPartOf: { '@id': `${SITE}/#website` },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE}/about#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+const [who, ...questions] = faq;
+---
+
+<Layout title="Who is incconu_two? | incconutwo.com" description={profile.summary} schema={schema}>
+  <main class="profile-page">
+    <a class="back" href="/">incconutwo.com</a>
+
+    <header>
+      <img src="/assets/images/profile.webp" alt="incconu_two" width="72" height="72" />
+      <h1>{who.q}</h1>
+    </header>
+    <p class="lead">{who.a}</p>
+
+    <section>
+      <h2>Main projects</h2>
+      <ul class="works">
+        {works.map((w) => (
+          <li>
+            <h3><a href={w.url} target="_blank" rel="noopener">{w.name}</a></h3>
+            <p>{w.description}{w.stat && ` ${profile.stats[w.stat]} ${w.statLabel}.`}</p>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/#projects-section">See all projects</a></p>
+    </section>
+
+    <section>
+      <h2>Quick facts</h2>
+      <dl>
+        <dt>Based in</dt><dd>Morocco</dd>
+        <dt>Speaks</dt><dd>{profile.spoken.join(', ')}</dd>
+        <dt>Works with</dt><dd>JavaScript, TypeScript, Python, C++, Astro, Three.js</dd>
+        <dt>More</dt><dd><a href="/resume">Resume</a></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Common questions</h2>
+      {questions.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
+
+    <section>
+      <h2>Official profiles</h2>
+      <ul class="profiles">
+        {profile.links.map((l) => <li><a href={l.url} target="_blank" rel="me noopener">{l.label}</a></li>)}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .profile-page {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-6) var(--space-24);
+    color: var(--color-text-secondary);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+  }
+  .profile-page p { margin: 0; text-wrap: pretty; }
+  .profile-page a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-accent-hover); text-underline-offset: 4px; }
+  .profile-page a:hover { text-decoration-thickness: 2px; }
+  .profile-page .back { font-size: var(--text-sm); }
+  header { display: flex; align-items: center; gap: var(--space-5); margin: var(--space-12) 0 var(--space-6); }
+  header img { border-radius: 50%; flex-shrink: 0; width: clamp(56px, 16vw, 72px); height: auto; }
+  h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 5.4vw, 2.6rem); line-height: 1.15; color: var(--color-text-primary); text-wrap: balance; }
+  .lead { font-size: var(--text-lg); }
+  section { margin-top: var(--space-16); }
+  h2 { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text-primary); }
+  h3 { margin: var(--space-6) 0 var(--space-1); font-family: var(--font-body); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--color-text-primary); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .works { margin-bottom: var(--space-8); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-6); margin: 0; }
+  dt { color: var(--color-text-muted); }
+  dd { margin: 0; }
+  .profiles { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+</style>
