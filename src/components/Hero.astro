@@ -71,3 +71,15 @@
 
   </div>
 </section>
+
+<script>
+  // The text circling the picture is laid out again on every frame, so only run it while visible
+  document.addEventListener('astro:page-load', () => {
+    const ring = document.querySelector<SVGSVGElement>('.profile-effect-container svg');
+    if (!ring) return;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) ring.unpauseAnimations();
+      else ring.pauseAnimations();
+    }).observe(ring);
+  });
+</script>

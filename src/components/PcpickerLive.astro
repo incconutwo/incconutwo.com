@@ -6,7 +6,8 @@
  * only (see portfolio-embed.ts in that repo). "Open" grows the running page to full screen, then
  * navigates to the same path and scroll position, so the frame turns into the site itself.
  *
- * If the frame cannot load, a screenshot takes its place and everything else still works.
+ * On phones, and whenever the frame cannot load, a screenshot takes its place and everything else
+ * still works.
  */
 const origin = import.meta.env.DEV
   ? `http://${Astro.url.hostname}:3000`

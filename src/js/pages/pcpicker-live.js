@@ -4,6 +4,9 @@
  * The site is always laid out at the visitor's real window size and only scaled down visually.
  * Growing it to full screen is therefore a pure transform: nothing reflows, and the last frame is
  * the same picture the browser shows after navigating.
+ *
+ * Phones never load the live site: a tap opens it straight away, so a picture of the homepage does
+ * the same job. Only that picture moves, using transforms alone, which keeps weak GPUs smooth.
  */
 const OPEN_MS = 650;
 const EASE = 'cubic-bezier(0.65, 0, 0.15, 1)';
@@ -22,6 +25,7 @@ export function initPcpickerLive() {
   const $ = (s) => root.querySelector(s);
   const stage = $('.pcp-stage');
   const portal = $('.pcp-portal');
+  const picture = portal.querySelector('picture');
   const tryBtn = $('.pcp-try');
   const tryLabel = $('[data-try]');
   const status = $('[data-status]');
@@ -30,6 +34,7 @@ export function initPcpickerLive() {
   const note = $('.pcp-note');
 
   const small = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+  const phone = window.matchMedia('(max-width: 767px)'); // same width as the <source> for the picture
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let iframe = null;
@@ -49,12 +54,14 @@ export function initPcpickerLive() {
     if (small.matches && window.innerWidth === lastWidth) return;
     lastWidth = window.innerWidth;
     const w = window.innerWidth;
-    const h = window.innerHeight;
-    scale = stage.clientWidth / w;
-    const visible = w < 768 ? Math.min(h, w * 1.45) : h;
-    crop = h - visible;
     portal.style.width = `${w}px`;
-    portal.style.height = `${h}px`;
+    portal.style.height = `${window.innerHeight}px`;
+    // Large viewport height, so it still covers the screen when the URL bar slides away
+    if (phone.matches) portal.style.height = '100lvh';
+    const h = portal.offsetHeight;
+    scale = stage.clientWidth / w;
+    const visible = phone.matches ? Math.min(h, w * 1.45) : h;
+    crop = h - visible;
     portal.style.transform = `scale(${scale})`;
     stage.style.height = `${Math.round(visible * scale)}px`;
   }
@@ -113,7 +120,7 @@ export function initPcpickerLive() {
 
   // ---- Loading the live site ----------------------------------------------
   function load() {
-    if (iframe || navigator.connection?.saveData) return;
+    if (iframe || phone.matches || navigator.connection?.saveData) return;
     iframe = document.createElement('iframe');
     iframe.title = 'pcpicker.ma, live';
     iframe.inert = true;
@@ -146,15 +153,50 @@ export function initPcpickerLive() {
 
   // The end state is written as a real style before animating. Holding it with `fill: forwards` and
   // cancelling later leaves Chrome drawing the frame at the old size.
-  function morph(from, to) {
+  function morph(from, to, growing) {
+    if (phone.matches) return morphPhone(growing);
     Object.assign(portal.style, to);
     return portal.animate([from, to], { duration: OPEN_MS, easing: EASE }).finished.catch(() => {});
   }
 
+  // clip-path and rounded corners are redrawn on every frame. Here the portal slides up while the
+  // picture inside slides down by the same amount, so the portal's own edge does the cropping.
+  async function morphPhone(growing) {
+    const r = stage.getBoundingClientRect();
+    const steps = [
+      [
+        portal,
+        `translate3d(${r.left}px, ${r.top - crop * scale}px, 0) scale(${scale})`,
+        'translate3d(0px, 0px, 0) scale(1)',
+      ],
+      [picture, `translate3d(0, ${crop}px, 0)`, 'translate3d(0, 0px, 0)'],
+    ].map(([el, small, full]) => ({ el, from: growing ? small : full, to: growing ? full : small }));
+
+    for (const s of steps) s.el.style.transform = s.from;
+    await picture.querySelector('img').decode().catch(() => {});
+    // Let the browser draw the starting frame first, so that work is not part of the animation
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const runs = steps.map((s) => {
+      s.el.style.transform = s.to;
+      return s.el.animate([{ transform: s.from }, { transform: s.to }], { duration: OPEN_MS, easing: EASE });
+    });
+    await Promise.all(runs.map((a) => a.finished)).catch(() => {});
+  }
+
+  // Nothing behind the picture needs to move while it does
+  function rest(on) {
+    const app = window.gradientApp;
+    if (!phone.matches || !app) return;
+    if (on) app.renderer?.setAnimationLoop(null);
+    else app.start?.();
+  }
+
   function lock(on) {
+    rest(on);
     const bar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.paddingRight = on && bar ? `${bar}px` : '';
-    document.documentElement.style.overflow = on ? 'hidden' : '';
+    // On phones this would lay out the whole page again; the portal already takes the touches
+    document.documentElement.style.overflow = on && !phone.matches ? 'hidden' : '';
     if (on) window.lenis?.stop();
     else window.lenis?.start();
   }
@@ -174,7 +216,7 @@ export function initPcpickerLive() {
     lock(true);
     portal.classList.add('is-open');
     portal.showPopover(); // top layer: escapes every parent without reloading the frame
-    await morph(inStage, full);
+    await morph(inStage, full, true);
     try {
       const top = stage.getBoundingClientRect().top;
       sessionStorage.setItem(RETURN_KEY, JSON.stringify({ ...at, top }));
@@ -230,11 +272,13 @@ export function initPcpickerLive() {
   }
 
   async function shrink() {
+    rest(true);
     const [inStage, full] = frames();
-    await morph(full, inStage);
+    await morph(full, inStage, false);
     portal.hidePopover();
     portal.classList.remove('is-open');
     portal.style.clipPath = '';
+    picture.style.transform = '';
     const y = window.scrollY;
     lock(false);
     window.lenis?.scrollTo(y, { immediate: true, force: true });

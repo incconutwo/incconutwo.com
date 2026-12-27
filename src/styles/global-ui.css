@@ -136,6 +136,12 @@ body.loaded #preloader {
   transform: translateY(-100%);
 }
 
+/* The curtain is gone after loading; its animations would keep repainting behind the page */
+body.loaded .loader-text,
+body.loaded #preloader::before {
+  animation-play-state: paused;
+}
+
 @keyframes pulse {
 
   0%,

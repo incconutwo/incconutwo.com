@@ -224,6 +224,25 @@
   position: fixed;
 }
 
+.pcp-portal picture {
+  position: absolute;
+  inset: 0;
+  background: var(--pcp-bg);
+}
+
+@media (max-width: 767px) {
+  /* The picture brings its own background: the empty part of the portal must stay see-through */
+  .pcp-portal.is-open {
+    background: none;
+    touch-action: none;
+  }
+
+  .pcp-portal.is-open,
+  .pcp-portal.is-open picture {
+    will-change: transform;
+  }
+}
+
 /* Coming back from pcpicker.ma: full screen from the first paint, no intro curtain */
 .pcp-returning .pcp-portal.is-open {
   min-width: 100vw;
