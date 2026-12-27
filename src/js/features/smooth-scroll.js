@@ -40,10 +40,10 @@ export function initSmoothScroll() {
     if (!hash || hash.length <= 1) return;
     const targetEl = document.querySelector(hash);
     if (targetEl) {
-      // Delay slightly to allow layout calculations and preloader curtain rise to complete
+      // Allow a brief tick for layout calculations before scrolling
       setTimeout(() => {
         lenis.scrollTo(targetEl, { duration: 1.2, force: true, lock: true });
-      }, 1200);
+      }, 150);
     }
   };
 
