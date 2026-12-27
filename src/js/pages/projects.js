@@ -17,10 +17,44 @@ function initList(section) {
     item.querySelector('.work-row').setAttribute('aria-expanded', String(open));
   };
   const refresh = () => window.ScrollTrigger?.refresh();
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const list = section.querySelector('.work-list');
+  const bar = section.querySelector('.work-filters');
+  const root = document.documentElement;
 
+  // One marker slides between choices instead of each choice switching its own border
+  const marker = (parent, tag) => {
+    const el = document.createElement(tag);
+    el.className = 'work-slider';
+    el.setAttribute('aria-hidden', 'true');
+    parent.append(el);
+    return el;
+  };
+  const rowMark = marker(list, 'li');
+  const tabMark = marker(bar, 'span');
+  list.classList.add('has-slider');
+  bar.classList.add('has-slider');
+
+  const place = () => {
+    const tab = filters.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (tab) tabMark.style.transform = `translateX(${tab.offsetLeft}px) scaleX(${tab.offsetWidth})`;
+    const row = items.find((el) => !el.hidden && el.hasAttribute('data-open'))?.querySelector('.work-row');
+    if (row && wide.matches) {
+      rowMark.style.transform = `translateY(${row.offsetTop + row.offsetHeight - 2}px)`;
+      rowMark.style.width = `${row.offsetWidth}px`;
+    }
+  };
+
+  let index = 0;
   const select = (item) => {
-    if (wide.matches) items.forEach((el) => setOpen(el, el === item));
-    else setOpen(item, !item.hasAttribute('data-open'));
+    if (wide.matches) {
+      const next = items.indexOf(item);
+      // The new details come from the side of the list the pointer moved towards
+      section.style.setProperty('--from', next < index ? '-18px' : '18px');
+      index = next;
+      items.forEach((el) => setOpen(el, el === item));
+      place();
+    } else setOpen(item, !item.hasAttribute('data-open'));
   };
 
   const syncLayout = () => {
@@ -31,6 +65,7 @@ function initList(section) {
     } else {
       items.forEach((el) => setOpen(el, false));
     }
+    place();
     refresh();
   };
 
@@ -45,15 +80,31 @@ function initList(section) {
     btn.addEventListener('click', () => {
       filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       const key = btn.dataset.filter;
-      items.forEach((el) => {
-        el.hidden = key !== 'all' && !el.dataset.kinds.split(' ').includes(key);
+      const apply = () => {
+        items.forEach((el) => {
+          el.hidden = key !== 'all' && !el.dataset.kinds.split(' ').includes(key);
+        });
+        syncLayout();
+      };
+      if (!document.startViewTransition || calm.matches) return apply();
+      // Named only for the duration, so rows glide to their new places
+      const rows = items.map((el) => el.querySelector('.work-row'));
+      rows.forEach((row, i) => (row.style.viewTransitionName = `work-row-${i}`));
+      root.classList.add('vt-list');
+      document.startViewTransition(apply).finished.finally(() => {
+        rows.forEach((row) => (row.style.viewTransitionName = ''));
+        root.classList.remove('vt-list');
       });
-      syncLayout();
     });
   });
 
   wide.addEventListener('change', syncLayout);
   syncLayout();
+  // Fonts, live numbers and window size all move the rows
+  const size = new ResizeObserver(place);
+  [list, bar, ...filters, ...items.map((el) => el.querySelector('.work-row'))].forEach((el) => size.observe(el));
+  // Only animate the markers once they are where they belong
+  requestAnimationFrame(() => requestAnimationFrame(() => section.classList.add('is-settled')));
 
   // Deep links such as /#twitter-flags
   const linked = items.find((el) => el.dataset.id === location.hash.slice(1));
@@ -66,15 +117,51 @@ function initList(section) {
 function initScreenshots(section) {
   const dialog = section.querySelector('#shotDialog');
   const img = dialog.querySelector('img');
-  section.addEventListener('click', (e) => {
+  const root = document.documentElement;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let thumb = null;
+  let busy = false;
+
+  // The thumbnail and the large picture share one name, so the browser morphs between them
+  const morph = async (from, to, update) => {
+    if (!document.startViewTransition || calm.matches || !from) return update();
+    busy = true;
+    from.style.viewTransitionName = 'shot';
+    dialog.style.viewTransitionName = 'shot-backdrop';
+    root.classList.add('vt-shot');
+    const transition = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      update();
+      to.style.viewTransitionName = 'shot';
+    });
+    await transition.finished.catch(() => {});
+    to.style.viewTransitionName = '';
+    dialog.style.viewTransitionName = '';
+    root.classList.remove('vt-shot');
+    busy = false;
+  };
+
+  section.addEventListener('click', async (e) => {
     const shot = e.target.closest('.work-shot');
-    if (!shot) return;
+    if (!shot || busy) return;
+    thumb = shot.querySelector('img');
     img.src = shot.dataset.full;
-    img.alt = shot.querySelector('img').alt;
+    img.alt = thumb.alt;
+    await img.decode().catch(() => {});
     window.lenis?.stop();
-    dialog.showModal();
+    morph(thumb, img, () => dialog.showModal());
   });
-  dialog.addEventListener('click', () => dialog.close());
+
+  const close = () => {
+    if (busy || !dialog.open) return;
+    // The list may have changed behind the dialog; only shrink into a thumbnail that is still shown
+    morph(thumb?.offsetParent ? img : null, thumb, () => dialog.close());
+  };
+  dialog.addEventListener('click', close);
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    close();
+  });
   dialog.addEventListener('close', () => window.lenis?.start());
 }
 

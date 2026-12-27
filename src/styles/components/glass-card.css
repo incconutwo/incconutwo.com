@@ -11,8 +11,6 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
   padding: var(--card-padding);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-  will-change: transform;
 }
 
 .glass-card::before {
@@ -36,7 +34,6 @@
 }
 
 .glass-card:hover {
-  transform: translateY(-10px) rotateX(2deg);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   border-color: rgba(255, 255, 255, 0.2);
 }

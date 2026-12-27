@@ -47,7 +47,6 @@
 
 .projects-header {
   margin-bottom: clamp(3rem, 7vh, 5rem);
-  opacity: 0; /* revealed by initAboutMeAnimations() */
 }
 
 .projects-subtitle {
@@ -551,7 +550,7 @@ body:has(.is-using .pcp-stage:hover) .custom-cursor {
     display: grid;
     grid-template-rows: 0fr;
     visibility: hidden;
-    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+    transition: grid-template-rows 0.45s var(--glide), visibility 0.45s;
   }
 
   .work-detail-inner {
@@ -631,14 +630,20 @@ body:has(.is-using .pcp-stage:hover) .custom-cursor {
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .work-item[data-open] .work-detail {
-    animation: work-in 0.25s ease;
+  .is-settled .work-item[data-open] .work-detail-inner > * {
+    animation: work-in var(--spring-time) var(--spring) backwards;
   }
+
+  .is-settled .work-item[data-open] .work-detail-inner > :nth-child(2) { animation-delay: 0.04s; }
+  .is-settled .work-item[data-open] .work-detail-inner > :nth-child(3) { animation-delay: 0.08s; }
+  .is-settled .work-item[data-open] .work-detail-inner > :nth-child(n + 4) { animation-delay: 0.12s; }
 }
 
 @keyframes work-in {
   from {
     opacity: 0;
+    translate: 0 var(--from, 18px);
+    filter: blur(5px);
   }
 }
 
@@ -651,6 +656,51 @@ body:has(.is-using .pcp-stage:hover) .custom-cursor {
   margin-left: 0.35em;
   color: #fff;
   text-underline-offset: 4px;
+}
+
+/* -------- Sliding markers (added by projects.js) -------- */
+.work-slider {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  background: var(--color-accent-hover);
+  pointer-events: none;
+}
+
+.work-filters,
+.work-list {
+  position: relative;
+}
+
+.work-filters .work-slider {
+  bottom: 0;
+  width: 1px;
+  transform-origin: 0 50%;
+}
+
+.work-filters.has-slider .work-filter[aria-pressed="true"] {
+  border-color: transparent;
+}
+
+.work-list .work-slider {
+  display: none;
+  top: 0;
+}
+
+@media (min-width: 1024px) {
+  .work-list .work-slider {
+    display: block;
+  }
+
+  .work-list.has-slider .work-item[data-open] .work-row {
+    border-color: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-settled .work-slider {
+    transition: transform var(--spring-time) var(--spring);
+  }
 }
 
 /* -------- Screenshot viewer -------- */

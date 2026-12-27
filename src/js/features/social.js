@@ -23,21 +23,6 @@ export function initSocialLedger() {
     window.addEventListener('touchstart', requestPermission, { once: true });
   }
 
-  // Entrance Animation (ScrollTrigger)
-  gsap.from(".ledger-item", {
-    scrollTrigger: {
-      trigger: ".social-ledger",
-      start: "top 85%",
-      toggleActions: "play none none reverse"
-    },
-    borderBottomColor: "rgba(255,255,255,0)",
-    x: -50,
-    opacity: 0,
-    stagger: 0.1,
-    duration: 1,
-    ease: "power3.out"
-  });
-
   // 1. Social Ledger Interaction Logic
   items.forEach(item => {
     const name = item.querySelector('.ledger-name');
@@ -62,8 +47,8 @@ export function initSocialLedger() {
       gsap.to([name, status], {
         x: 0,
         y: 0,
-        duration: 0.5,
-        ease: "elastic.out(1, 0.5)"
+        duration: 0.6,
+        ease: "power3.out"
       });
     };
 

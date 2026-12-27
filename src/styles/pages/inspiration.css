@@ -92,8 +92,8 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 0%;
-  /* Animate this */
+  height: 100%;
+  transform-origin: top;
   background: var(--color-accent);
   /* Fill */
 }
@@ -106,8 +106,6 @@
   background: var(--color-accent);
   box-shadow: 0 0 15px var(--color-accent);
   z-index: var(--z-base);
-  transform: scale(0);
-  /* Animate this */
 }
 
 /* Personal Quote Styling (The Hero) */
@@ -122,10 +120,6 @@
 }
 
 .personal-quote .quote-text {
-  /* Initial state for slide-up */
-  transform: translateY(100%);
-  opacity: 1;
-  /* Visible but hidden by mask */
 }
 
 .personal-tag {
@@ -138,9 +132,6 @@
   border-radius: 4px;
   border: 1px solid rgba(177, 76, 255, 0.4);
   margin-bottom: var(--space-6);
-  transform: translateY(20px);
-  opacity: 0;
-  /* Animated in JS */
 }
 
 /* Text Gradient Effect */
@@ -168,4 +159,36 @@
   .inspiration-connector {
     height: 50px;
   }
+}
+/* ---- Entrance: label, quote, line, tag, quote. motion.js adds .is-in once ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .inspiration-section :is(.inspiration-label, .classic-quote .quote-text, .personal-tag) {
+    transition:
+      opacity 0.45s ease var(--at),
+      filter 0.45s ease var(--at),
+      translate var(--spring-time) var(--spring) var(--at);
+  }
+
+  .inspiration-section :is(.connector-line, .connector-node, .personal-quote .quote-text) {
+    transition:
+      scale var(--spring-time) var(--glide) var(--at),
+      translate 0.8s var(--spring) var(--at);
+  }
+
+  .inspiration-label { --at: 0s; }
+  .classic-quote .quote-text { --at: 0.1s; }
+  .connector-line { --at: 0.3s; }
+  .connector-node { --at: 0.55s; }
+  .personal-tag { --at: 0.62s; }
+  .personal-quote .quote-text { --at: 0.7s; }
+
+  .inspiration-section:not(.is-in) :is(.inspiration-label, .classic-quote .quote-text, .personal-tag) {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(8px);
+  }
+
+  .inspiration-section:not(.is-in) .connector-line { scale: 1 0; }
+  .inspiration-section:not(.is-in) .connector-node { scale: 0; }
+  .inspiration-section:not(.is-in) .personal-quote .quote-text { translate: 0 100%; }
 }

@@ -1,0 +1,90 @@
+/* ============================================
+   Motion: one spring for the whole site.
+   The curve is the one behind the compare panel on pcpicker.ma/laptops.
+   Only transform, opacity and filter move, so nothing re-lays out mid-animation.
+   ============================================ */
+:root {
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: linear(0, 0.0401, 0.1371, 0.2631, 0.3982, 0.529, 0.6474, 0.7489, 0.8322, 0.8978, 0.9471, 0.9824, 1.0061, 1.0208, 1.0286, 1.0314, 1.0309, 1.0282, 1.0244, 1.0202, 1.016, 1.0121, 1.0088, 1.006, 1.0038, 1.0021, 1.0008, 1, 0.9995, 0.9991, 0.999, 0.999, 0.9991, 0.9992, 0.9993, 0.9995, 1);
+  /* Same feel without the slight overshoot, for heights and full-screen moves */
+  --glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-time: 0.6s;
+}
+
+/* ---- Reveal once, when scrolled to (motion.js) ---- */
+html [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  transition: none;
+}
+
+html [data-reveal].is-in {
+  opacity: 1;
+  translate: none;
+  filter: none;
+  transition:
+    opacity 0.45s ease var(--delay, 0s),
+    filter 0.45s ease var(--delay, 0s),
+    translate var(--spring-time) var(--spring) var(--delay, 0s);
+}
+
+/* Blur is the costly part on weak GPUs */
+@media (max-width: 767px), (pointer: coarse) {
+  html [data-reveal] {
+    filter: none;
+    translate: 0 18px;
+  }
+}
+
+/* ---- Hover and press ---- */
+.hover-card,
+.glass-card {
+  transition:
+    translate var(--spring-time) var(--spring),
+    scale var(--spring-time) var(--spring),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-card:hover,
+  .glass-card:hover {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-card:active,
+  .social-icon:active,
+  .hero-projects-btn:active,
+  .pcp-open:active,
+  .work-filter:active {
+    scale: 0.97;
+  }
+}
+
+/* ---- Project list: view transition while filtering ---- */
+html.vt-list {
+  view-transition-name: none;
+}
+
+html.vt-list::view-transition {
+  pointer-events: none;
+}
+
+html.vt-list::view-transition-group(*) {
+  animation-duration: var(--spring-time);
+  animation-timing-function: var(--spring);
+}
+
+/* ---- Screenshot viewer grows out of its thumbnail ---- */
+html.vt-shot {
+  view-transition-name: none;
+}
+
+html.vt-shot::view-transition-group(shot) {
+  animation-duration: var(--spring-time);
+  animation-timing-function: var(--spring);
+}

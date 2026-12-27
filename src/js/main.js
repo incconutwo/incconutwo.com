@@ -6,24 +6,14 @@
 // 1. Import dynamic features
 import { initSmoothScroll } from './features/smooth-scroll.js';
 import { initCustomCursor } from './features/cursor.js';
-import { initHackerScramble } from './features/scramble.js';
 import { initSpotifyWidget, initHeartRateWidget, initLichessStats, initSteamWidget } from './features/widgets.js';
 
 import { initSocialLedger, initNotificationForm } from './features/social.js';
 import { initClipboardCopy } from './features/clipboard.js';
 
 // 2. Import layouts & scroll animations
-import {
-  initBackgroundFade,
-  initTextReveal,
-  initGlobalTitleAnimations,
-  initAboutMeAnimations,
-  initActivitiesAnimations,
-  initInspiration,
-  initContactSupportAnimations,
-  initScrubber,
-  initMagneticButtons
-} from './animations/reveal.js';
+import { initBackgroundFade, initScrubber } from './animations/reveal.js';
+import { initReveals } from './animations/motion.js';
 
 // Consolidated Application Bootstrap orchestrator
 class ApplicationBootstrap {
@@ -44,37 +34,22 @@ class ApplicationBootstrap {
         initSmoothScroll();
       }, 0);
 
-      // Task 2: Core visible hero animations
+      // Task 2: background fade and reveals
       setTimeout(() => {
         initBackgroundFade();
-        initTextReveal();
-        initGlobalTitleAnimations();
+        initReveals();
       }, 30);
 
-      // Task 3: Secondary page reveals
-      setTimeout(() => {
-        initAboutMeAnimations();
-        initActivitiesAnimations();
-      }, 120);
-
-      // Task 4: Remaining elements & ledger triggers
+      // Task 3: remaining interactive parts
       setTimeout(() => {
         initSocialLedger();
-        initInspiration();
-      }, 220);
-
-      // Task 5: Interactive controls & footer
-      setTimeout(() => {
-        initContactSupportAnimations();
         initScrubber();
-        initMagneticButtons();
-      }, 320);
+      }, 150);
     };
 
     // C. Finalize Initial Load State & Start Animations Immediately
     window.appInitializedBefore = true;
     document.body.classList.add('loaded');
-    initHackerScramble();
     runBootTasks();
 
     // D. Defer Network/API Heavy Lifting until initial paint finishes

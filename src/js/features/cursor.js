@@ -4,13 +4,18 @@
  */
 export function initCustomCursor() {
   const cursor = document.getElementById('custom-cursor');
-  if (cursor) cursor.setAttribute('aria-hidden', 'true');
-  if (!cursor || 'ontouchstart' in window || navigator.maxTouchPoints > 0) {
-    if (cursor) cursor.style.display = 'none';
+  if (!cursor) return;
+  cursor.setAttribute('aria-hidden', 'true');
+
+  // Only disable on touch-only mobile devices with no pointer/mouse
+  const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (isTouchOnly) {
+    cursor.style.display = 'none';
     return;
   }
 
   document.body.classList.add('custom-cursor-active');
+  cursor.style.display = 'block';
 
   let prevX = 0;
   let prevY = 0;
@@ -37,18 +42,20 @@ export function initCustomCursor() {
 
   // Instant 1:1 positioning (0ms lag) + velocity scaling on move/shake
   document.addEventListener('mousemove', (e) => {
-    // 1. Position snaps 1:1 instantly with zero lag
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
+    if (!document.body.classList.contains('custom-cursor-active')) {
+      document.body.classList.add('custom-cursor-active');
+    }
+    cursor.style.display = 'block';
 
-    // 2. Velocity scaling calculation for shake/fast movement
+    cursor.style.translate = `${e.clientX}px ${e.clientY}px`;
+
     const dx = e.clientX - prevX;
     const dy = e.clientY - prevY;
     const dist = Math.hypot(dx, dy);
     prevX = e.clientX;
     prevY = e.clientY;
 
-    const speedScale = 1 + Math.min(dist / 30, 0.6); // Scale up to 1.6x on fast movement/shake
+    const speedScale = 1 + Math.min(dist / 30, 0.6);
     if (speedScale > targetScale) {
       targetScale = speedScale;
     }
@@ -58,15 +65,23 @@ export function initCustomCursor() {
     }
   });
 
+  document.addEventListener('mouseleave', () => {
+    cursor.style.display = 'none';
+  });
+
+  document.addEventListener('mouseenter', () => {
+    cursor.style.display = 'block';
+  });
+
   // Hover states stay active
   document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('a, button, .social-icon, .profile-effect-container, .project-card, .project-btn')) {
+    if (e.target && e.target.closest && e.target.closest('a, button, .social-icon, .profile-effect-container, .project-card, .project-btn, input, textarea')) {
       cursor.classList.add('hovering');
     }
   });
 
   document.addEventListener('mouseout', (e) => {
-    if (e.target.closest('a, button, .social-icon, .profile-effect-container, .project-card, .project-btn')) {
+    if (e.target && e.target.closest && e.target.closest('a, button, .social-icon, .profile-effect-container, .project-card, .project-btn, input, textarea')) {
       cursor.classList.remove('hovering');
     }
   });

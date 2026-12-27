@@ -9,6 +9,7 @@
 @import './base/typography.css';
 @import './base/flags.css';
 @import './base/layout.css';
+@import './base/motion.css';
 
 /* Components */
 @import './components/profile-effect.css';
