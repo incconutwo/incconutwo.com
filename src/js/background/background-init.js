@@ -18,6 +18,11 @@ function initBackgroundApp() {
 
   if (app.gradientBackground) {
     app.setColorScheme(5);
+    // Arriving from pcpicker.ma: continue where its preview was (set in Layout.astro)
+    if (window.arrivalClock) {
+      app.gradientBackground.uniforms.uTime.value = window.arrivalClock;
+      delete window.arrivalClock;
+    }
   }
 
   window.gradientApp = app;

@@ -109,6 +109,14 @@
   animation: swell 0.9s var(--spring) 0.1s backwards;
 }
 
+.no-intro :is(.reveal-item, .hero-bio, .hero-projects-btn, .hero-profile) {
+  animation: none;
+}
+
+.no-intro #webgl-background {
+  background: var(--arrival, none) center / cover;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
